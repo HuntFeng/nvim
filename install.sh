@@ -28,15 +28,3 @@ curl -fsSL https://raw.githubusercontent.com/tj/n/master/bin/n | bash -s install
 # for Ubuntu 22.04 use 0.25.x
 # for Ubuntu 24.04 use 0.26.x
 npm -g install tree-sitter-cli@0.25
-
-# xclip for system clipboard
-wget https://github.com/astrand/xclip/archive/refs/tags/0.13.tar.gz -O xclip-0.13.tar.gz
-tar -xvzf xclip-0.13.tar.gz
-cd xclip-0.13
-autoreconf
-./configure --prefix=$HOME/.local
-make
-make install
-cd ..
-rm -rf ~/.local/xclip-0.13.tar.gz
-rm -rf ~/.local/xclip-0.13

@@ -1,6 +1,7 @@
 require("vim._core.ui2").enable()
 
-vim.opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus"
+vim.opt.clipboard = "unnamedplus"
+vim.g.clipboard = "osc52"
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.tabstop = 2
