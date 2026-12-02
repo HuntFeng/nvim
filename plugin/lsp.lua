@@ -52,7 +52,12 @@ local servers = {
 	},
 	vue_ls = {},
 	rust_analyzer = {},
-	clangd = {},
+	clangd = {
+		cmd = {
+			"clangd",
+			"--query-driver=/usr/bin/**,/usr/local/bin/**,/usr/local/cuda*/bin/*, **/nvcc_wrapper,**/mpic*",
+		},
+	},
 	tinymist = {},
 	marksman = {},
 	csharp_ls = {},
