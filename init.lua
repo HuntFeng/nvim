@@ -29,7 +29,7 @@ vim.opt.cursorline = true -- highlight cursoe line
 -- highlight yanked text on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
-		vim.highlight.on_yank({ higroup = "Visual", timeout = 300 })
+    vim.hl.hl_op({ higroup = "Visual", timeout = 300 })
 	end,
 })
 vim.opt.grepprg = "rg --vimgrep --smart-case"
