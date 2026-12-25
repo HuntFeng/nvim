@@ -4,15 +4,17 @@ vim.opt.clipboard = "unnamedplus"
 -- WezTerm supports OSC52 copy but not OSC52 paste (read), so asking the terminal
 -- for the clipboard hangs until timeout. Copy via OSC52; paste from nvim's own registers.
 -- To paste text copied outside nvim, use the terminal's paste (Ctrl+Shift+V) in insert mode.
-local osc52 = require("vim.ui.clipboard.osc52")
-local function paste()
-  return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
-end
-vim.g.clipboard = {
-  name = "OSC 52 (copy only)",
-  copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
-  paste = { ["+"] = paste, ["*"] = paste },
-}
+-- local osc52 = require("vim.ui.clipboard.osc52")
+-- local function paste()
+--   return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+-- end
+-- vim.g.clipboard = {
+--   name = "OSC 52 (copy only)",
+--   copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+--   paste = { ["+"] = paste, ["*"] = paste },
+-- }
+--
+vim.g.clipboard = "osc52"
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.tabstop = 2
