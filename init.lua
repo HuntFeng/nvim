@@ -105,7 +105,7 @@ end, { desc = "New line" })
 -- buffers
 vim.keymap.set("n", "[b", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
 vim.keymap.set("n", "]b", "<cmd>bnext<cr>", { desc = "Next Buffer" })
--- vim.keymap.set("n", "<tab>", ":buffer ", { desc = "Buffer" })
+vim.keymap.set("n", "<tab>", ":buffer ", { desc = "Buffer" })
 vim.keymap.set("n", "<leader>c", "<cmd>confirm bdelete<cr>", { desc = "Close Buffer", remap = true })
 vim.keymap.set("n", "<leader>bd", ":%bd|e#|bd#<CR>", { desc = "Close all buffers except current" })
 
