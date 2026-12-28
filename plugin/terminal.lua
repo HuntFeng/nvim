@@ -40,7 +40,6 @@ end
 
 vim.api.nvim_create_autocmd("TermOpen", {
 	callback = function()
-		-- vim.keymap.set("t", "<esc>", [[<C-\><C-n>]])
 		vim.keymap.set("n", "q", function()
 			local curr_buf = vim.api.nvim_get_current_buf()
 			if vim.bo[curr_buf].buftype == "terminal" then

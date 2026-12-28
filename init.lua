@@ -141,3 +141,6 @@ end, { desc = "Comment", noremap = true })
 vim.keymap.set("v", "<leader>/", function()
 	vim.cmd.normal("gc")
 end, { desc = "Comment", noremap = true })
+
+-- terminal
+vim.keymap.set("t", "<c-esc>", [[<C-\><C-n>]])
