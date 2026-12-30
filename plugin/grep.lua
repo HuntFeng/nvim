@@ -92,6 +92,11 @@ local function preview()
 	local buf, path = state.bufs.preview, entry.file
 	local ok, lines = pcall(vim.fn.readfile, path, "", 2000)
 	lines = ok and lines or { "Unable to read " .. path }
+	-- readfile() represents NUL bytes as newlines. Restore them for the
+	-- buffer API so match columns and line numbers stay intact.
+	for i, line in ipairs(lines) do
+		lines[i] = line:gsub("\n", "\0")
+	end
 	set_lines(buf, lines)
 	api.nvim_buf_set_name(buf, "grep-preview://" .. path)
 	vim.bo[buf].filetype = vim.filetype.match({ filename = path }) or ""
